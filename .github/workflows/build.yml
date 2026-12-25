@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Unzip project
+        run: unzip -q -o app.zip -d project
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -15,8 +17,6 @@ jobs:
         with:
           gradle-version: '9.8.2'
           cache-provider: basic
-      - name: Unzip project
-        run: unzip -q -o app.zip -d project
       - name: Build debug APK
         run: gradle -p project :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v7
